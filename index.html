@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0c0b0a" />
+  <!-- Ścisłe CSP (standard wszystkich aplikacji Valdorii): tylko własne skrypty, bez eval, ramek i formularzy -->
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' data: blob:; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"
+  />
+  <title>Valdoria: Powozy</title>
+  <link rel="icon" href="icon.png" />
+  <!-- PWA i iPhone (Safari → Dodaj do ekranu początkowego): pełny ekran, własna ikona i nazwa; offline przez sw.js -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Valdoria: Powozy" />
+  <link rel="stylesheet" href="assets/app.css" />
+</head>
+<body>
+<div id="canvas-container"></div>
+<div id="frost-ov" class="env-ov"></div>
+<div id="heat-ov"  class="env-ov"></div>
+<div id="steam-ov" class="env-ov"></div>
+<div id="glare-ov" class="env-ov"></div>
+<div id="shade-ov" class="env-ov"></div>
+<div id="env-hud-bar">
+  <span id="eh-surf" class="eh-pill eh-surf">—</span>
+  <span id="eh-set" class="eh-pill eh-set"></span>
+  <span id="eh-hz" class="eh-pill eh-hz"></span>
+</div>
+<input type="file" id="inp-track-json" accept=".json,application/json" style="display:none;" />
+
+<div id="boot-console">
+  <img id="boot-logo" src="grafika/ekran-startowy.webp" alt="Valdoria: Powozy" width="1280" height="921" draggable="false" />
+  <div id="boot-status" data-i18n>Uruchamianie gry…</div>
+  <div id="boot-card" class="boot-card">
+    <h2 id="boot-title">URUCHAMIANIE SILNIKA 3D (VALDORIA: POWOZY v0.7.5 · 5 METROPOLII)...</h2>
+    <div id="boot-log">Inicjalizacja...</div>
+    <div id="boot-hint"></div>
+    <div id="boot-actions" class="boot-actions">
+      <button class="boot-btn primary" id="btn-boot-retry" data-i18n>Spróbuj ponownie</button>
+      <button class="boot-btn" id="btn-boot-hide" data-i18n>Ukryj</button>
+    </div>
+  </div>
+  <div id="boot-start" class="boot-start">
+    <button class="boot-btn primary" id="btn-boot-graj" data-i18n>▶ GRAJ</button>
+    <button class="boot-btn" id="btn-boot-menu" data-i18n>☰ MENU I WOZOWNIA</button>
+  </div>
+  <div id="boot-wersja" data-i18n>Valdoria: Powozy v0.7.5 · gra offline</div>
+  <div id="boot-jezyk" class="seg" role="group" aria-label="Język / Language"><button class="seg-opt" data-jezyk="pl">PL</button><button class="seg-opt" data-jezyk="en">EN</button></div>
+  <div id="boot-klawisze" data-i18n="ŚCIĄGAWKA_START">PC: <kbd>A</kbd>/<kbd>D</kbd> lejce · <kbd>W</kbd>/<kbd>S</kbd> chód · <kbd>Shift</kbd> bicz · <kbd>Spacja</kbd> hamulec · <kbd>Q</kbd> Oko · <kbd>C</kbd> kamera · <kbd>Esc</kbd> menu</div>
+</div>
+
+<div id="rotate-overlay" class="active">
+  <h2 data-i18n>OBRÓĆ TELEFON POZIOMO</h2>
+  <p data-i18n>Stajnia, Wozownia, Targowisko Karkandy i wyścigi zaprzęgów działają w układzie poziomym (Landscape).</p>
+  <button id="btn-dismiss-rotate" data-i18n>Kontynuuj mimo to</button>
+</div>
+
+<div id="hud-top">
+  <!-- LEWO: Uproszczony rzut z góry powozu i koni + prędkość -->
+  <div class="hud-rig-pod" id="hud-rig-pod" title="Otwórz Wozownię" data-i18n-title="Otwórz Wozownię">
+    <svg id="rig-svg" viewBox="0 0 88 124" xmlns="http://www.w3.org/2000/svg">
+      <g id="svg-front-rig" transform="rotate(0 44 68)">
+        <g id="svg-horses"></g>
+        <line id="svg-drawbar" x1="44" y1="68" x2="44" y2="24" stroke="#6EC48A" stroke-width="3.6" stroke-linecap="round"/>
+        <circle id="svg-kingpin" cx="44" cy="68" r="3.4" fill="#d9a14a" stroke="rgba(0,0,0,0.55)" stroke-width="1"/>
+      </g>
+      <line id="svg-axle-f" x1="17" y1="73" x2="71" y2="73" stroke="#6EC48A" stroke-width="3" stroke-linecap="round"/>
+      <line id="svg-axle-r" x1="16" y1="108" x2="72" y2="108" stroke="#6EC48A" stroke-width="3.2" stroke-linecap="round"/>
+      <line id="svg-susp-l" x1="25" y1="74" x2="25" y2="107" stroke="#6EC48A" stroke-width="2.4" stroke-linecap="round"/>
+      <line id="svg-susp-r" x1="63" y1="74" x2="63" y2="107" stroke="#6EC48A" stroke-width="2.4" stroke-linecap="round"/>
+      <rect id="svg-body" x="28" y="69" width="32" height="44" rx="7" fill="rgba(110,196,138,0.22)" stroke="#6EC48A" stroke-width="2"/>
+      <line x1="34" y1="78" x2="54" y2="78" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" stroke-linecap="round"/>
+      <rect id="svg-w-FL" x="11" y="65" width="7" height="17" rx="3" fill="#6EC48A" stroke="rgba(0,0,0,0.5)" stroke-width="1"/>
+      <rect id="svg-w-FR" x="70" y="65" width="7" height="17" rx="3" fill="#6EC48A" stroke="rgba(0,0,0,0.5)" stroke-width="1"/>
+      <rect id="svg-w-RL" x="10" y="98" width="8" height="20" rx="3.5" fill="#6EC48A" stroke="rgba(0,0,0,0.5)" stroke-width="1"/>
+      <rect id="svg-w-RR" x="70" y="98" width="8" height="20" rx="3.5" fill="#6EC48A" stroke="rgba(0,0,0,0.5)" stroke-width="1"/>
+    </svg>
+    <div class="speed-col">
+      <div class="speed-row"><span id="val-speed" class="speed-val">0</span><span class="speed-unit">KM/H</span><span id="val-cien" class="cien-chip" title="Cień aerodynamiczny: mniejszy opór i szybsze Oko" data-i18n-title="Cień aerodynamiczny: mniejszy opór i szybsze Oko" data-i18n>≋ CIEŃ</span></div>
+      <div class="gait-row"><div id="val-gait" class="gait-badge">STÓJ</div><span id="val-przechyl" class="przechyl-chip" title="Jazda na dwóch kołach — użyj DRIFT" data-i18n-title="Jazda na dwóch kołach — użyj DRIFT" data-i18n>⚠ 2 KOŁA</span></div>
+      <!-- v0.7.2: nawierzchnia w skrócie przy prędkości (piętro, przyczepność, temperatura); pełna nazwa w krótkim komunikacie przy zmianie -->
+      <div class="env-mini" id="env-mini"><span id="em-lvl" class="em-lvl">P:0</span><span id="em-grip" class="em-grip">µ0.90</span><span class="em-term"><i id="em-tpin"></i></span></div>
+      <div class="stam-micro-track"><div id="bar-stamina" class="stam-micro-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- ŚRODEK: Minimalistyczny pasek pozycji, czasu i strzałki -->
+  <div id="race-hud" title="Otwórz wybór trasy" data-i18n-title="Otwórz wybór trasy">
+    <div id="pos-badge" class="pos-badge"><span id="val-pos" class="pos-num">4/4</span><span id="val-lap-cnt" class="pos-sub">OKR 1/2</span></div>
+    <span class="race-sep" id="race-sep"></span>
+    <span id="cp-arrow">&uarr;</span>
+    <div class="race-meta">
+      <strong id="val-lap">00:00.0</strong>
+      <span class="cp-mini" id="val-cp">1/7</span>
+    </div>
+    <span id="val-ladunek" class="cargo-chip"></span>
+  </div>
+
+  <!-- PRAWO: Dyskretna kamera + jeden przejrzysty przycisk MENU -->
+  <div class="top-right-wrap">
+    <button class="sys-btn icon-only" id="btn-cam-mode" title="Zmień kamerę">📷</button>
+    <button class="sys-btn highlight" id="btn-hub-toggle" title="Otwórz Menu / Wozownię" data-i18n-title="Otwórz Menu / Wozownię" data-i18n>☰ MENU</button>
+  </div>
+</div>
+
+<div id="status-toast"></div>
+<div id="radar-wrap"><canvas id="radar-canvas" width="120" height="120"></canvas></div>
+<div id="rival-labels-layer"></div>
+<div id="countdown-banner"><div id="countdown-num">3</div><div id="countdown-sub">GOTOWI DO STARTU!</div></div>
+<div id="podium-modal">
+  <h2 id="podium-title">META WYŚCIGU!</h2>
+  <div id="podium-sub" class="podium-sub"></div>
+  <div id="podium-list" class="podium-list"></div>
+  <div id="podium-pay" class="podium-pay"></div>
+  <div id="podium-kontrakt" class="podium-kontrakt"></div>
+  <div id="podium-konie" class="podium-konie"></div>
+  <div id="podium-weksel" class="podium-weksel"></div>
+  <div id="podium-cup" class="podium-cup"></div>
+  <div class="podium-replays">
+    <button class="act-btn sec" id="btn-rep-finish" data-i18n>▶ POWTÓRKA FINISZU (SLOW-MO)</button>
+    <button class="act-btn sec" id="btn-rep-highlight" disabled>▶ NAJLEPSZA AKCJA</button>
+  </div>
+  <div class="podium-actions">
+    <button class="act-btn green" id="btn-podium-cup">▶ NASTĘPNY ETAP PUCHARU</button>
+    <button class="act-btn green" id="btn-podium-rematch" data-i18n>REWANŻ (NOWY WYŚCIG)</button>
+    <button class="act-btn" id="btn-podium-hub" data-i18n>STAJNIA / TARG</button>
+    <button class="act-btn sec" id="btn-podium-next" data-i18n>NASTĘPNA TRASA</button>
+  </div>
+</div>
+
+
+<!-- NOWOCZESNE MENU GRY I WOZOWNIA 3D -->
+<div id="hub-overlay">
+  <div class="hub-header">
+    <div class="hub-tabs">
+      <button class="hub-tab active" data-tab="OVERVIEW" data-i18n>PRZEGLĄD</button>
+      <button class="hub-tab" data-tab="WAGON" data-i18n>WOZOWNIA</button>
+      <button class="hub-tab" data-tab="STABLE" data-i18n>STAJNIA</button>
+      <button class="hub-tab" data-tab="MARKET" data-i18n>TARGOWISKO</button>
+      <button class="hub-tab" data-tab="TRACKS" data-i18n>TRASY</button>
+      <button class="hub-tab" data-tab="SETTINGS" data-i18n>OPCJE</button>
+    </div>
+    <div class="hub-head-right">
+      <span class="hub-wallet" id="hub-wallet-btn" title="Przejdź na Targowisko" data-i18n-title="Przejdź na Targowisko"><span id="hub-mode-chip" class="mode-chip">KARIERA</span><span id="hub-money"></span></span>
+      <button class="hub-resume" id="btn-hub-close" data-i18n>▶ WZNÓW</button>
+      <button class="hub-exit-btn" id="btn-exit-game" title="Wyłącz grę" data-i18n-title="Wyłącz grę" data-i18n>✖ WYJDŹ</button>
+    </div>
+  </div>
+  <div class="hub-split">
+    <div id="hub-stage">
+      <div class="stage-top">
+        <div class="stage-caption">
+          <div id="stage-cap-kicker" class="stage-cap-kicker">PODGLĄD 3D · WOZOWNIA</div>
+          <div id="stage-cap-title" class="stage-cap-title">Twój Powóz</div>
+          <div id="stage-cap-sub" class="stage-cap-sub">Obracaj i przybliżaj, aby obejrzeć detale</div>
+          <div class="stage-hint" data-i18n="PODPOWIEDŹ_PODGLĄDU_3D">⟳ Przeciągnij = obrót 360° &bull; ± = przybliżenie</div>
+        </div>
+        <div class="stage-top-btns">
+          <button class="stg-btn preview-exit" id="btn-stage-back-wagon" style="display:none;" data-i18n>WRÓĆ DO WOZU</button>
+        </div>
+      </div>
+      <div class="stage-bottom">
+        <div class="stage-bar">
+          <div class="stage-seg" id="stage-view-toggle">
+            <button class="stg-btn active" id="btn-stage-wagon-only" data-i18n>SAM WÓZ</button>
+            <button class="stg-btn" id="btn-stage-with-team" data-i18n>WÓZ + ZAPRZĘG</button>
+          </div>
+          <div class="stage-seg">
+            <button class="stg-btn active" id="btn-stage-auto" title="Automatyczny obrót" data-i18n-title="Automatyczny obrót" data-i18n>↺ AUTO</button>
+            <button class="stg-btn" id="btn-stage-reset" title="Reset kamery" data-i18n-title="Reset kamery">⌖</button>
+            <button class="stg-btn" id="btn-stage-zoom-out" title="Oddal" data-i18n-title="Oddal">−</button>
+            <button class="stg-btn" id="btn-stage-zoom-in" title="Przybliż" data-i18n-title="Przybliż">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hub-body" id="hub-body"></div>
+  </div>
+</div>
+
+
+<div id="replay-overlay">
+  <div class="rep-top-bar">
+    <div class="rep-badge"><span class="rep-dot"></span><span id="rep-title">POWTÓRKA SLOW-MO</span></div>
+    <div class="rep-time" id="rep-speed-lbl">0.35× · KAMERA: BOCZNA</div>
+  </div>
+  <div class="rep-bottom-bar">
+    <div class="rep-prog-wrap"><div id="rep-prog-fill"></div></div>
+    <div class="rep-btns">
+      <button class="act-btn sec" id="btn-rep-speed">TEMPO: 0.35×</button>
+      <button class="act-btn sec" id="btn-rep-cam">KAMERA: BOCZNA</button>
+      <button class="act-btn sec" id="btn-rep-again" data-i18n>↺ OD NOWA</button>
+      <button class="act-btn highlight" id="btn-rep-close">ZAMKNIJ / KONTYNUUJ</button>
+    </div>
+  </div>
+</div>
+
+<div id="alert-banner">
+  <h2 id="alert-title">AWARIA KRYTYCZNA!</h2>
+  <p id="alert-desc"></p>
+  <div class="alert-btns" id="alert-btns"></div>
+</div>
+
+<div id="controls-layer">
+  <!-- v0.5.0-c: pasek podpowiedzi samouczka (krok X/5, polecenie, POMIŃ) -->
+  <div id="tutorial-bar"><span class="tut-step" id="tut-step">1/5</span><span class="tut-text"><b id="tut-title"></b> <span id="tut-cmd"></span></span><button class="sys-btn" id="btn-tut-skip" data-i18n>POMIŃ</button></div>
+  <!-- v0.7.2: dwie strefy kciuków; układ (KLASYCZNY / ŁUK / PEDAŁY / PRZECHYŁ), strona i rozmiar z Opcji (src/gra/uklad-sterowania.js) -->
+  <div class="strefa strefa-lewa" id="strefa-lewa">
+    <div id="reins-hit" class="ctl">
+      <div id="reins-pad"><span class="rp-l">&larr; L</span><span class="rp-p" data-i18n="LEJCE_PRAWO">P &rarr;</span><div id="reins-knob"></div></div>
+    </div>
+    <div class="ctl thumb-btn mini" id="btn-tilt-zero" title="Wyzeruj środek przechyłu" data-i18n-title="Wyzeruj środek przechyłu"><span>⟲</span><small data-i18n>ZERO</small></div>
+  </div>
+  <div class="strefa strefa-prawa right-zone" id="strefa-prawa">
+    <div class="ctl gait-bar">
+      <button class="gait-opt selected" data-gait="0" data-i18n>STÓJ</button>
+      <button class="gait-opt" data-gait="1" data-i18n>KŁUS</button>
+      <button class="gait-opt" data-gait="2" data-i18n>GALOP</button>
+    </div>
+    <div class="action-row" id="action-row">
+      <div class="ctl thumb-btn zone" id="btn-zone"><div id="oko-btn-fill"></div><span data-i18n>OKO</span><small data-i18n>SLOW-MO</small></div>
+      <div class="ctl thumb-btn brake" id="btn-brake"><span data-i18n>DRIFT</span><small data-i18n>HAM / COF</small></div>
+      <div class="ctl thumb-btn whip" id="btn-whip">
+        <svg class="stam-ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="sr-tlo" cx="50" cy="50" r="44"/><circle id="stam-ring" class="sr-pas" cx="50" cy="50" r="44" pathLength="100"/></svg>
+        <span data-i18n>BICZ</span><small data-i18n>CWAŁ</small>
+      </div>
+      <div class="ctl thumb-btn jazda" id="btn-jazda"><div id="jazda-poziom"></div><i class="jz-bicz" data-i18n>BICZ ▲</i><div id="jazda-sily" aria-hidden="true"><i id="jazda-sily-pas"></i></div><span id="jazda-bieg">JAZDA</span><small data-i18n>KŁUS ▸ GALOP</small></div>
+    </div>
+  </div>
+</div>
+<div id="przechyl-ov" class="env-ov"></div>
+
+<!-- MODAL POTWIERDZENIA WYŁĄCZENIA GRY -->
+<div id="exit-modal">
+  <div class="exit-card">
+    <h2 data-i18n>✖ WYŁĄCZYĆ GRĘ?</h2>
+    <p data-i18n>Twój postęp, zaprzęg i ustawienia zostały bezpiecznie zapisane. Silnik 3D oraz dźwięk zostaną całkowicie zatrzymane.</p>
+    <div class="exit-actions">
+      <button class="act-btn sec" id="btn-exit-cancel" data-i18n>ANULUJ</button>
+      <button class="act-btn danger" id="btn-exit-confirm" data-i18n>✖ WYŁĄCZ GRĘ</button>
+    </div>
+  </div>
+</div>
+
+<!-- EKRAN BEZPIECZNEGO WYŁĄCZENIA GRY (0% CPU/GPU) -->
+<div id="shutdown-screen">
+  <h1>VALDORIA: POWOZY</h1>
+  <p data-i18n="EKRAN_WYŁĄCZENIA_OPIS">Gra została bezpiecznie zatrzymana, a Twój profil zapisany.<br>Silnik 3D i audio nie zużywają już zasobów — możesz zamknąć kartę lub aplikację.</p>
+  <button class="act-btn green" id="btn-relaunch-game" data-i18n>↻ URUCHOM GRĘ PONOWNIE</button>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>
