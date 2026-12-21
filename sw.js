@@ -1,6 +1,6 @@
 // Valdoria: Powozy — service worker (PWA offline). Plik generowany przez build.mjs (narzedzia/sw-pwa.mjs) — nie edytować.
 "use strict";
-const CACHE = "powozy-cache-412dc4515333";
+const CACHE = "powozy-cache-f850d99b88fb";
 const PREFIKS = "powozy-cache-";
 const PLIKI = [
   "./LICENCJE.txt",

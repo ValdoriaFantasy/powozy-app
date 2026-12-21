@@ -141,19 +141,20 @@
 <div id="hub-overlay">
   <div class="hub-header">
     <div class="hub-tabs">
-      <button class="hub-tab active" data-tab="OVERVIEW" data-i18n>PRZEGLĄD</button>
+      <button class="hub-tab active" data-tab="OVERVIEW" data-i18n>GŁÓWNA</button>
       <button class="hub-tab" data-tab="WAGON" data-i18n>WOZOWNIA</button>
       <button class="hub-tab" data-tab="STABLE" data-i18n>STAJNIA</button>
-      <button class="hub-tab" data-tab="MARKET" data-i18n>TARGOWISKO</button>
+      <button class="hub-tab" data-tab="MARKET" data-i18n>TARG</button>
       <button class="hub-tab" data-tab="TRACKS" data-i18n>TRASY</button>
-      <button class="hub-tab" data-tab="SETTINGS" data-i18n>OPCJE</button>
     </div>
     <div class="hub-head-right">
-      <span class="hub-wallet" id="hub-wallet-btn" title="Przejdź na Targowisko" data-i18n-title="Przejdź na Targowisko"><span id="hub-mode-chip" class="mode-chip">KARIERA</span><span id="hub-money"></span></span>
-      <button class="hub-resume" id="btn-hub-close" data-i18n>▶ WZNÓW</button>
+      <button class="hub-wallet" id="hub-wallet-btn" title="Waluta Valdorii" data-i18n-title="Waluta Valdorii"><span id="hub-mode-chip" class="mode-chip">KARIERA</span><span class="hw-kwota"><span id="hub-money"></span><span class="hw-info" aria-hidden="true">ⓘ</span></span></button>
+      <button class="hub-tab hub-ikona" data-tab="SETTINGS" title="Opcje" data-i18n-title="Opcje" aria-label="Opcje" data-i18n-aria="Opcje">⚙</button>
+      <button class="hub-resume" id="btn-hub-close"><span class="napis-wznow" data-i18n>▶ WZNÓW</span><span class="napis-start" data-i18n>▶ START</span></button>
       <button class="hub-exit-btn" id="btn-exit-game" title="Wyłącz grę" data-i18n-title="Wyłącz grę" data-i18n>✖ WYJDŹ</button>
     </div>
   </div>
+  <div id="hub-waluta" class="hub-dymek" role="status" hidden></div>
   <div class="hub-split">
     <div id="hub-stage">
       <div class="stage-top">
@@ -183,6 +184,7 @@
       </div>
     </div>
     <div class="hub-body" id="hub-body"></div>
+    <div id="hub-okno" class="hub-okno" hidden></div>
   </div>
 </div>
 
