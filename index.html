@@ -38,7 +38,7 @@
   <img id="boot-logo" src="grafika/ekran-startowy.webp" alt="Valdoria: Powozy" width="1280" height="921" draggable="false" />
   <div id="boot-status" data-i18n>Uruchamianie gry…</div>
   <div id="boot-card" class="boot-card">
-    <h2 id="boot-title">URUCHAMIANIE SILNIKA 3D (VALDORIA: POWOZY v0.8.2 · 5 METROPOLII)...</h2>
+    <h2 id="boot-title">URUCHAMIANIE SILNIKA 3D (VALDORIA: POWOZY v0.9.0 · 5 METROPOLII)...</h2>
     <div id="boot-log">Inicjalizacja...</div>
     <div id="boot-hint"></div>
     <div id="boot-actions" class="boot-actions">
@@ -50,7 +50,7 @@
     <button class="boot-btn primary" id="btn-boot-graj" data-i18n>▶ GRAJ</button>
     <button class="boot-btn" id="btn-boot-menu" data-i18n>☰ MENU I WOZOWNIA</button>
   </div>
-  <div id="boot-wersja" data-i18n>Valdoria: Powozy v0.8.2 · gra offline</div>
+  <div id="boot-wersja" data-i18n>Valdoria: Powozy v0.9.0 · gra offline</div>
   <div id="boot-jezyk" class="seg" role="group" aria-label="Język / Language"><button class="seg-opt" data-jezyk="pl">PL</button><button class="seg-opt" data-jezyk="en">EN</button></div>
   <div id="boot-klawisze" data-i18n="ŚCIĄGAWKA_START">PC: <kbd>A</kbd>/<kbd>D</kbd> lejce · <kbd>W</kbd>/<kbd>S</kbd> chód · <kbd>Shift</kbd> bicz · <kbd>Spacja</kbd> hamulec · <kbd>Q</kbd> Oko · <kbd>C</kbd> kamera · <kbd>Esc</kbd> menu</div>
 </div>
@@ -85,7 +85,7 @@
       <div class="speed-row"><span id="val-speed" class="speed-val">0</span><span class="speed-unit">KM/H</span><span id="val-cien" class="cien-chip" title="Cień aerodynamiczny: mniejszy opór i szybsze Oko" data-i18n-title="Cień aerodynamiczny: mniejszy opór i szybsze Oko" data-i18n>≋ CIEŃ</span></div>
       <div class="gait-row"><div id="val-gait" class="gait-badge">STÓJ</div><span id="val-przechyl" class="przechyl-chip" title="Jazda na dwóch kołach — odpuść ster, bo wóz się wywróci" data-i18n-title="Jazda na dwóch kołach — odpuść ster, bo wóz się wywróci" data-i18n>⚠ 2 KOŁA</span></div>
       <!-- v0.7.2: nawierzchnia w skrócie przy prędkości (piętro, przyczepność, temperatura); pełna nazwa w krótkim komunikacie przy zmianie -->
-      <div class="env-mini" id="env-mini"><span id="em-lvl" class="em-lvl">P:0</span><span id="em-grip" class="em-grip">µ0.90</span><span class="em-term"><i id="em-tpin"></i></span></div>
+      <div class="env-mini" id="env-mini"><span id="em-lvl" class="em-lvl" title="Poziom trasy: mosty nad ziemią, tunele pod ziemią" data-i18n-title="Poziom trasy: mosty nad ziemią, tunele pod ziemią">P:0</span><span id="em-grip" class="em-grip" title="Przyczepność nawierzchni (µ)" data-i18n-title="Przyczepność nawierzchni (µ)">µ0.90</span><span class="em-term" title="Termika: mróz w lewo, żar w prawo" data-i18n-title="Termika: mróz w lewo, żar w prawo"><i id="em-tpin"></i></span></div>
       <div class="stam-micro-track"><div id="bar-stamina" class="stam-micro-fill"></div></div>
     </div>
   </div>
@@ -151,12 +151,14 @@
     </div>
     <div class="hub-head-right">
       <button class="hub-wallet" id="hub-wallet-btn" title="Waluta Valdorii" data-i18n-title="Waluta Valdorii"><span id="hub-mode-chip" class="mode-chip">KARIERA</span><span class="hw-kwota"><span id="hub-money"></span><span class="hw-info" aria-hidden="true">ⓘ</span></span></button>
+      <button class="hub-pomoc" id="hub-pomoc-btn" title="Przewodnik Woźnicy" data-i18n-title="Przewodnik Woźnicy" aria-label="Przewodnik Woźnicy" data-i18n-aria="Przewodnik Woźnicy">?</button>
       <button class="hub-tab hub-ikona" data-tab="SETTINGS" title="Opcje" data-i18n-title="Opcje" aria-label="Opcje" data-i18n-aria="Opcje">⚙</button>
       <button class="hub-resume" id="btn-hub-close"><span class="napis-wznow" data-i18n>▶ WZNÓW</span><span class="napis-start" data-i18n>▶ START</span></button>
       <button class="hub-exit-btn" id="btn-exit-game" title="Wyłącz grę" data-i18n-title="Wyłącz grę" data-i18n>✖ WYJDŹ</button>
     </div>
   </div>
   <div id="hub-waluta" class="hub-dymek" role="status" hidden></div>
+  <div id="hub-objasnienie" class="hub-objasnienie" role="status" hidden></div>
   <div class="hub-split">
     <div id="hub-stage">
       <div class="stage-top">
