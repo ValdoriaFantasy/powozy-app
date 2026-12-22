@@ -37,7 +37,7 @@
   <img id="boot-logo" src="grafika/ekran-startowy.webp" alt="Valdoria: Powozy" width="1280" height="921" draggable="false" />
   <div id="boot-status" data-i18n>Uruchamianie gry…</div>
   <div id="boot-card" class="boot-card">
-    <h2 id="boot-title">URUCHAMIANIE SILNIKA 3D (VALDORIA: POWOZY v0.9.0 · 5 METROPOLII)...</h2>
+    <h2 id="boot-title">URUCHAMIANIE SILNIKA 3D (VALDORIA: POWOZY v0.9.5 · 5 METROPOLII)...</h2>
     <div id="boot-log">Inicjalizacja...</div>
     <div id="boot-hint"></div>
     <div id="boot-actions" class="boot-actions">
@@ -49,7 +49,7 @@
     <button class="boot-btn primary" id="btn-boot-graj" data-i18n>▶ GRAJ</button>
     <button class="boot-btn" id="btn-boot-menu" data-i18n>☰ MENU I WOZOWNIA</button>
   </div>
-  <div id="boot-wersja" data-i18n>Valdoria: Powozy v0.9.0 · gra offline</div>
+  <div id="boot-wersja" data-i18n>Valdoria: Powozy v0.9.5 · gra offline</div>
   <div id="boot-jezyk" class="seg" role="group" aria-label="Język / Language"><button class="seg-opt" data-jezyk="pl">PL</button><button class="seg-opt" data-jezyk="en">EN</button></div>
   <div id="boot-klawisze" data-i18n="ŚCIĄGAWKA_START">PC: <kbd>A</kbd>/<kbd>D</kbd> lejce · <kbd>W</kbd>/<kbd>S</kbd> chód · <kbd>Shift</kbd> bicz · <kbd>Spacja</kbd> hamulec · <kbd>Q</kbd> Oko · <kbd>C</kbd> kamera · <kbd>Esc</kbd> menu</div>
 </div>
@@ -64,6 +64,10 @@
   <!-- LEWO: Uproszczony rzut z góry powozu i koni + prędkość -->
   <div class="hud-rig-pod" id="hud-rig-pod" title="Otwórz Wozownię" data-i18n-title="Otwórz Wozownię">
     <svg id="rig-svg" viewBox="0 0 88 124" xmlns="http://www.w3.org/2000/svg">
+      <defs><!-- Etap 8: wzory stanu w trybie dla daltonistów — średni: ukośne paski na żółtym, zły: kratka na cynobrze -->
+        <pattern id="wz-stan-1" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#F0E442"/><rect width="1.6" height="4" fill="rgba(0,0,0,0.55)"/></pattern>
+        <pattern id="wz-stan-2" width="3.5" height="3.5" patternUnits="userSpaceOnUse"><rect width="3.5" height="3.5" fill="#D55E00"/><path d="M0 0L3.5 3.5M3.5 0L0 3.5" stroke="rgba(255,255,255,0.8)" stroke-width="0.8"/></pattern>
+      </defs>
       <g id="svg-front-rig" transform="rotate(0 44 68)">
         <g id="svg-horses"></g>
         <line id="svg-drawbar" x1="44" y1="68" x2="44" y2="24" stroke="#6EC48A" stroke-width="3.6" stroke-linecap="round"/>
