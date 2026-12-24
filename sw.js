@@ -1,6 +1,6 @@
 // Valdoria: Powozy — service worker (PWA offline). Plik generowany przez build.mjs (narzedzia/sw-pwa.mjs) — nie edytować.
 "use strict";
-const CACHE = "powozy-cache-86e880708d7d";
+const CACHE = "powozy-cache-80d3df53aed4";
 const PREFIKS = "powozy-cache-";
 const PLIKI = [
   "./LICENCJE.txt",
@@ -12,16 +12,6 @@ const PLIKI = [
   "./manifest.webmanifest",
   "./muzyka/motyw-instrument.mp3",
   "./muzyka/motyw-wokal.mp3",
-  "./tekstury/fasady-dorbarak-n.webp",
-  "./tekstury/fasady-dorbarak.webp",
-  "./tekstury/fasady-eldarasun-n.webp",
-  "./tekstury/fasady-eldarasun.webp",
-  "./tekstury/fasady-insuria-n.webp",
-  "./tekstury/fasady-insuria.webp",
-  "./tekstury/fasady-karkanda-n.webp",
-  "./tekstury/fasady-karkanda.webp",
-  "./tekstury/fasady-latarnia-n.webp",
-  "./tekstury/fasady-latarnia.webp",
   "./tekstury/t03-droga-lustro-n.webp",
   "./tekstury/t03-droga-lustro.webp",
   "./tekstury/t05-droga-lustro-n.webp",
